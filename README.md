@@ -8,9 +8,7 @@ Reproducible classification of **modal verb senses** (*can*, *could*, *may*, *mi
 *shall*, *should*) in the online vaccination debate.
 
 > *Must* children be vaccinated? Here *must* is **deontic** (an obligation). In "the virus *must*
-> have spread", it is **epistemic** (a conclusion). How people use these senses says a lot about
-> how they argue, so telling them apart automatically is a first step towards studying stance
-> and argumentation at scale.
+> have spread", it is **epistemic** (a conclusion).
 
 `modalsense` reads the [Vaccination Corpus Modals](https://github.com/cltl/vaccination-corpus)
 (VCM: 450 adjudicated modals in 50 documents, [King & Morante, LREC 2020](#citation)). It checks
@@ -21,19 +19,10 @@ training and test data.
 It is a rebuild of the notebooks from my 2018 master's thesis as maintainable research software.
 [docs/history.md](docs/history.md) compares the two.
 
-## Results
+## Output
 
-Macro-F1, 5-fold cross-validation grouped by document ([full report](results/report.md)):
-
-| Model | Macro-F1 | Accuracy |
-|---|---|---|
-| majority sense | 0.128 | 0.344 |
-| majority sense per verb (the baseline to beat) | 0.589 ± 0.030 | 0.698 |
-| logistic regression, verb + syntax features | **0.758 ± 0.062** | 0.774 |
-| logistic regression, all features | 0.751 ± 0.072 | 0.767 |
-
-Most errors involve *can*: telling **dynamic** ability ("she *can* swim") from
-**epistemic-dynamic** possibility ("vaccines *can* cause fever") is hard for annotators as well.
+`modalsense run` writes `metrics.json` and a Markdown report for two baselines and three
+feature sets. The latest run is committed in [results/](results/report.md).
 
 ## Quick start
 
@@ -59,7 +48,7 @@ how to get the data and how to lay it out.
 - [Usage](docs/usage.md): commands, options, outputs
 - [Data](docs/data.md): corpus format, licence, known quirks
 - [Method](docs/method.md): features, models, evaluation protocol
-- [Results](docs/results.md): numbers, error analysis, the leakage check
+- [Results](docs/results.md): the committed output and how to reproduce it
 - [2018 vs 2026](docs/history.md): what changed from the thesis code, and why
 - [Design decisions](docs/adr/): one short record per decision
 

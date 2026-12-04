@@ -52,14 +52,9 @@ Offsets count characters in the raw text, so the texts are read with `newline=""
 
 ## Senses
 
-| Sense | Meaning (simplified) | Typical verbs in VCM |
-|---|---|---|
-| Epistemic | the speaker's judgement of how likely something is | *may*, *might*, *could* |
-| Deontic | obligation or permission | *should*, *must* |
-| Dynamic | ability or capacity of the subject | *can* |
-| Epistemic-dynamic | what is possible given the circumstances | *can*, *could* |
-
-See the annotation guidelines in the corpus repository (`docs/`) for the exact definitions.
+The four labels are `Epistemic`, `Deontic`, `Dynamic` and `Epistemic-dynamic`
+(`modalsense.ehost.Sense`). Their definitions are in the annotation guidelines in the corpus
+repository (`docs/`) and in King & Morante (2020).
 
 ## Known quirks (handled)
 

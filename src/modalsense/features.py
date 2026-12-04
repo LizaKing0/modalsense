@@ -7,9 +7,7 @@ syntactic neighbourhood. They are grouped so that experiments can switch groups 
     The modal itself (``can``, ``should``, ...).
 ``syntax``
     The verb the modal attaches to (its *governor*) and that verb's governor, the subject,
-    negation, passive voice and perfect aspect. Epistemic readings often co-occur with perfect
-    aspect ("must *have* spread"), deontic ones with animate subjects and passives ("should
-    *be* vaccinated").
+    negation, passive voice and perfect aspect.
 ``context``
     The two words on either side of the modal, within the sentence.
 

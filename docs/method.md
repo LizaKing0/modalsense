@@ -10,11 +10,11 @@ Deontic, Dynamic. There are 450 instances from 50 documents.
 Each document is parsed once with spaCy (`en_core_web_sm`). For each modal
 ([`modalsense.features`](api.md)):
 
-| Group | Features | Why |
-|---|---|---|
-| `verb` | the modal, lower-cased | each verb has a strongly preferred sense |
-| `syntax` | lemma and tag of the governing verb; lemma of *its* governor; subject lemma and tag; negation (`not`/`never`); passive voice; perfect aspect | e.g. perfect aspect ("*must have* spread") points to epistemic readings, passives and animate subjects to deontic ones |
-| `context` | two words left and right, within the sentence | lexical cues; also the group most likely to memorise documents (see [results](results.md#does-grouping-by-document-matter)) |
+| Group | Features |
+|---|---|
+| `verb` | the modal, lower-cased |
+| `syntax` | lemma and tag of the governing verb; lemma of *its* governor; subject lemma and tag; negation (`not`/`never`); passive voice; perfect aspect |
+| `context` | two words left and right, within the sentence |
 
 Absent values get explicit placeholders (`<ROOT>`, `<NONE>`, `<S>`, `</S>`). These replace the
 manual fixes of the 2018 code.
@@ -28,8 +28,8 @@ manual fixes of the 2018 code.
 | `logreg: …` | one-hot features (`DictVectorizer`) + logistic regression with balanced class weights, in three feature ablations |
 
 Logistic regression is a deliberate choice ([ADR 0004](adr/0004-baselines-and-macro-f1.md)): it
-is fast, deterministic, needs no tuning on 450 examples, and its weights can be inspected. It is
-a baseline that stronger models (e.g. fine-tuned transformers) would have to beat.
+is fast, deterministic, needs no tuning, and its weights can be inspected. New models plug in as
+another `ModelSpec` and are scored on the same folds.
 
 ## Evaluation protocol
 

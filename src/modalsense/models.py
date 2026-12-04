@@ -4,9 +4,9 @@ Each :class:`ModelSpec` names the feature groups a model may see and builds a fr
 unfitted scikit-learn estimator. Building a new estimator for every fold guarantees no state
 leaks between folds.
 
-The baselines answer the question "is the model learning anything beyond the verb?". Most
-modals have a dominant sense (*must* is usually deontic, *might* epistemic), so the
-majority-per-verb baseline is strong and is the one to beat.
+The baselines answer the question "is the model learning anything beyond the verb?". If each
+verb mostly occurs with one sense, the majority-per-verb baseline is already strong, and it is
+the one a model has to beat.
 """
 
 from __future__ import annotations

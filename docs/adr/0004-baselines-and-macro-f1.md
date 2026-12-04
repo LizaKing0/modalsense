@@ -18,9 +18,8 @@ beyond the verb.
 
 ## Consequences
 
-- The headline claim is a relative one ("+0.17 macro-F1 over the per-verb baseline"), which is
-  more robust than an absolute number on 450 examples.
+- Results are read relative to the baselines, which is more robust than an absolute number on
+  450 examples.
 - No tuning means no nested cross-validation and no tuning on test folds. Better scores are
   probably possible, and that would be the next step.
-- The learned weights can be inspected for linguistic analysis, which a researcher in this area
-  would want.
+- The learned weights can be inspected.

@@ -16,9 +16,9 @@ sense. Every model is scored on the same folds, so comparisons are paired.
 ## Consequences
 
 - The scores estimate performance on *new documents*, which is how the tool would be used.
-- Measured effect ([results](../results.md#does-grouping-by-document-matter)): small overall,
-  up to +0.018 macro-F1 inflation with shuffled folds when lexical context features are used.
-  The protocol is kept because it is correct, costs nothing, and matters more for models that
-  memorise more.
+- I measured the effect once instead of assuming it: shuffled folds scored up to 0.018
+  macro-F1 higher, and only for feature sets with context words. The protocol is kept anyway: it
+  is correct for the intended use, costs nothing, and matters more for models that memorise
+  more.
 - With 50 documents of very different lengths, folds differ in size. The per-fold standard
   deviation is reported so readers can see the spread.
