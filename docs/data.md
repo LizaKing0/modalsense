@@ -63,5 +63,6 @@ repository (`docs/`) and in King & Morante (2020).
 | `textSource` contains `:` (e.g. `…T18:19:53Z`) but copies of the files use `_`, because Windows file names cannot contain `:` | `corpus.doc_id` normalises both to `_` |
 | One published file name ends in a space (`50#Alternative_Doctor.txt.knowtator.xml `) | names are stripped before matching |
 | Modals in contractions (`can't`, `can’t`, `cannot`) are split differently by spaCy (`ca` + `n't`) | spans are expanded to token boundaries; the first token is the modal |
+| Git on Windows converts `\n` to `\r\n` on checkout, shifting every offset after a line break | keep corpus files out of git, or mark them `-text` in `.gitattributes` as this repository does for its fixtures; the alignment check reports any shift |
 | Mixed case (`Should`, `SHOULD`) | `ModalAnnotation.verb` lower-cases; the surface form is kept |
 | Three modals have no governing verb ("Yes, we *can*.") | explicit `<ROOT>` feature value |

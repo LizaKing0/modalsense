@@ -104,3 +104,9 @@ def test_xml_file_name_with_trailing_space_is_found(tmp_path: Path) -> None:
     [document] = load_corpus(tmp_path / "xml", tmp_path / "text")
 
     assert document.doc_id == "d"
+
+
+def test_fixtures_are_checked_out_byte_exact(text_dir: Path) -> None:
+    """Guards .gitattributes: git on Windows would otherwise turn "\\n" into "\\r\\n" (issue #1)."""
+    for path in text_dir.iterdir():
+        assert b"\r" not in path.read_bytes(), f"{path.name} was converted to CRLF on checkout"
