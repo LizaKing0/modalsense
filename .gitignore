@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+site/
+dist/
+# Never commit corpus data or text-bearing outputs (see docs/adr/0001-no-data-in-repo.md)
+data/
+*.knowtator.xml
+# ...except the synthetic test fixtures, which contain invented sentences only.
+!tests/fixtures/xml/*.knowtator.xml
+errors.tsv

@@ -1,0 +1,96 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modalsense"
+version = "0.1.0"
+description = "Reproducible modal verb sense classification on the Vaccination Corpus Modals (VCM)."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Liza King" }]
+requires-python = ">=3.11"
+keywords = ["nlp", "modality", "word sense disambiguation", "corpus linguistics", "vaccination debate"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "defusedxml>=0.7",
+    "scikit-learn>=1.5",
+    "spacy>=3.8,<4",
+]
+
+[project.optional-dependencies]
+# The spaCy English model is a separate download; see docs/usage.md.
+model = ["en-core-web-sm"]
+
+[project.scripts]
+modalsense = "modalsense.cli:main"
+
+[project.urls]
+Repository = "https://github.com/LizaKing0/modalsense"
+Documentation = "https://lizaking0.github.io/modalsense"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pre-commit>=4",
+    "pytest>=8",
+    "pytest-cov>=6",
+    "ruff>=0.8",
+    "types-defusedxml",
+]
+docs = [
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.27",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "D"]
+ignore = ["D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Curly apostrophes ("can’t") occur in the corpus and are tested on purpose.
+"tests/**" = ["D", "RUF001"]
+"src/modalsense/features.py" = ["RUF001", "RUF002"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "spacy.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers -m 'not corpus'"
+testpaths = ["tests"]
+markers = [
+    "corpus: runs against the real VCM corpus (needs MODALSENSE_XML_DIR and MODALSENSE_TEXT_DIR)",
+]
+
+[tool.coverage.run]
+source = ["modalsense"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
