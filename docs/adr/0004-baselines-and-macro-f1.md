@@ -6,7 +6,9 @@
 
 The sense distribution is skewed (Epistemic 155, Dynamic 88), and so is each verb's: *might* is
 always epistemic in this corpus. A classifier can look good on accuracy while learning nothing
-beyond the verb. The 2018 experiments reported accuracy without a baseline.
+beyond the verb. The final thesis experiments reported per-verb accuracy without a baseline. An
+early experiment did have a most-frequent-sense baseline, but scored it on the training data,
+which makes it look stronger or weaker than it is depending on the split.
 
 ## Decision
 

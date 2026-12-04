@@ -79,7 +79,8 @@ CI runs lint, type checks and tests on Linux and Windows for Python 3.11 to 3.13
 ## How this was built
 
 I built this in December 2026, over about one day, as a code sample for a job interview. It
-re-implements experiments from my 2018 thesis. I used Claude Code as a pair programmer. The design
+re-implements the sense classification experiments from my 2018 thesis, on the VCM part of the
+data only. I used Claude Code as a pair programmer. The design
 decisions, the experiment choices and the interpretation of the results are mine, and the
 reasoning is written down in [docs/adr](docs/adr/).
 

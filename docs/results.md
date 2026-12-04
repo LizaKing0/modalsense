@@ -17,11 +17,12 @@
 
 ## Does grouping by document matter?
 
-The 2018 experiments used random folds, so sentences from one article could be in both training
-and test data. I expected that to inflate scores a lot. To check, I ran every model with both
-protocols for 5 seeds (mean ± sd of the per-seed macro-F1):
+Modals in one article share an author, topic and style. With randomly shuffled folds, which is
+the common default, sentences from one article can be in both training and test data. I expected
+that to inflate scores a lot. To check, I ran every model with both protocols for 5 seeds (mean ±
+sd of the per-seed macro-F1):
 
-| Model | Random folds | Folds grouped by document | Difference |
+| Model | Shuffled folds | Folds grouped by document | Difference |
 |---|---|---|---|
 | majority-per-verb | 0.588 | 0.588 | +0.000 |
 | logreg: verb+syntax | 0.758 ± 0.006 | 0.760 ± 0.009 | −0.002 |
@@ -31,26 +32,30 @@ protocols for 5 seeds (mean ± sd of the per-seed macro-F1):
 The effect is small and appears **only with lexical context features**. Syntactic features
 generalise across documents, while the words around a modal partly identify the article they
 come from. Grouping is still the right protocol: it costs nothing, and the effect would grow with
-more lexical or document-specific features (or a model that memorises more, such as a
+more lexical or document-specific features, or with a model that memorises more (such as a
 fine-tuned transformer). The table was produced with a one-off script and is not part of the
-package; the grouped numbers match `modalsense run --seed 0..4`.
+package. The grouped column is the mean of `modalsense run --seed 0` to `--seed 4`.
 
-## Comparison with 2018
+## Comparison with the thesis
 
-The 2018 notebooks reported 3-fold **accuracy** for one SVM per verb: *can* 0.57, *could* 0.57,
-*may* 0.86, *must* 0.90, *should* 0.88. One SVM over all verbs got 35% (an RBF kernel with
-`gamma=10000`, which effectively memorises the training data). These numbers **cannot be compared
-directly** with the ones above:
+The final thesis experiments trained one XGBoost classifier per verb and reported 3-fold
+accuracy: *can* 0.57, *could* 0.50, *may* 0.80, *must* 0.89, *should* 0.86. These numbers **cannot
+be compared directly** with the ones above:
 
-- the 2018 table also contained about 760 MASC sentences from other genres;
-- the parser was different (Stanford CoreNLP), and so was the feature set (it included manually
-  annotated animacy);
-- the folds were random, there were three of them, and no seed was set.
+- **Different training data.** The thesis combined the 450 VCM modals with 761 MASC modals from
+  other genres.
+- **Different folds.** The folds were unshuffled on a table sorted VCM first, then MASC, so they
+  split mostly *by corpus*. For *can*, the first test fold is all VCM, with a model trained mostly
+  on MASC. The thesis scores therefore partly measure transfer between genres, which is a harder
+  and different question. This came from row order, not from a design decision.
+- **No baseline** in the final experiments. Here the majority sense alone already gets *may* to
+  0.99 and *should* to 0.88 accuracy, so a per-verb number means little without one.
 
-What can be said is that no baseline was reported at the time, so there was no way to tell
-whether a per-verb model had learned anything beyond the verb's usual sense. On this data,
-predicting the majority sense alone already gets *may* to 0.99 and *should* to 0.88. The
-rebuild makes "better than the trivial answer?" the first question every result has to answer.
+To separate the effect of the *features* from the effect of the *evaluation*, I ran the 2018
+CoreNLP feature table through the new protocol, using the same 450 instances and the same folds.
+It scores **0.73** macro-F1, against **0.76** for the new spaCy features: about the same, given
+the fold-to-fold variation. The rebuild reproduces the thesis features; what changed is how they
+are evaluated. Details are in [2018 vs 2026](history.md#does-the-rebuild-reproduce-the-thesis-features).
 
 ## Full report
 
