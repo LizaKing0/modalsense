@@ -8,10 +8,6 @@ Modals in one article share an author, a topic and a style. With shuffled folds,
 tested on sentences from articles it was trained on, and score well partly by recognising the
 article. With 450 instances, a single train/test split would also give very noisy estimates.
 
-The thesis used unshuffled `KFold(3)`. Its folds were whatever the row order of the feature table
-made them: mostly split by corpus, because VCM rows came before MASC rows. The evaluation design
-was decided by data layout instead of in code.
-
 ## Decision
 
 Use `StratifiedGroupKFold` with 5 folds and a fixed seed: grouped by document, stratified by

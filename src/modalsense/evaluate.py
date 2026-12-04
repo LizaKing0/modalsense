@@ -4,8 +4,8 @@ Modals in one document share an author, a topic and a writing style. If sentence
 same article end up in both the training and the test fold, the model can score well by
 recognising the article rather than the sense. Here folds are split by document
 (:func:`document_folds`) and stratified by sense, so each fold still has every sense in roughly
-the corpus proportion. The split is explicit in the code: in the 2018 thesis notebooks, folds
-depended on the row order of a table, and nobody could see that.
+the corpus proportion. Building the folds explicitly, rather than relying on a library default,
+means the split does not depend on the order of the input.
 
 All models are scored on the *same* folds, so differences between them are not caused by one
 model getting easier splits. The main metric is macro-F1: the senses are imbalanced, and

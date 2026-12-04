@@ -36,26 +36,12 @@ more lexical or document-specific features, or with a model that memorises more 
 fine-tuned transformer). The table was produced with a one-off script and is not part of the
 package. The grouped column is the mean of `modalsense run --seed 0` to `--seed 4`.
 
-## Comparison with the thesis
+## Relation to the thesis
 
-The final thesis experiments trained one XGBoost classifier per verb and reported 3-fold
-accuracy: *can* 0.57, *could* 0.50, *may* 0.80, *must* 0.89, *should* 0.86. These numbers **cannot
-be compared directly** with the ones above:
-
-- **Different training data.** The thesis combined the 450 VCM modals with 761 MASC modals from
-  other genres.
-- **Different folds.** The folds were unshuffled on a table sorted VCM first, then MASC, so they
-  split mostly *by corpus*. For *can*, the first test fold is all VCM, with a model trained mostly
-  on MASC. The thesis scores therefore partly measure transfer between genres, which is a harder
-  and different question. This came from row order, not from a design decision.
-- **No baseline** in the final experiments. Here the majority sense alone already gets *may* to
-  0.99 and *should* to 0.88 accuracy, so a per-verb number means little without one.
-
-To separate the effect of the *features* from the effect of the *evaluation*, I ran the 2018
-CoreNLP feature table through the new protocol, using the same 450 instances and the same folds.
-It scores **0.73** macro-F1, against **0.76** for the new spaCy features: about the same, given
-the fold-to-fold variation. The rebuild reproduces the thesis features; what changed is how they
-are evaluated. Details are in [2018 vs 2026](history.md#does-the-rebuild-reproduce-the-thesis-features).
+The thesis numbers are not comparable with these: the thesis trained on VCM together with MASC,
+and used a different evaluation setup. What *can* be compared is the features. On the same folds,
+the original CoreNLP feature table scores 0.73 macro-F1 and the new spaCy features 0.76. See
+[2018 vs 2026](history.md#does-the-rebuild-reproduce-the-thesis-features).
 
 ## Full report
 

@@ -12,14 +12,14 @@ subject animacy. The rebuild had about one day.
 
 Rebuild only modal sense classification on VCM, and do it properly: validation, tests, a sound
 evaluation protocol, documentation. As a result, numbers are not directly comparable with the
-thesis, whose training data was 2.7 times larger and mostly from other genres.
+thesis, which also trained on MASC.
 
 ## Consequences
 
 Possible next steps, each a self-contained extension:
 
-- **MASC**: a second corpus reader; then measure transfer between genres *on purpose*
-  (train on MASC, test on VCM and the other way round), which the thesis folds did by accident.
+- **MASC**: a second corpus reader; then measure transfer between genres explicitly
+  (train on MASC, test on VCM and the other way round).
 - **Stance**: needs document-level pro/anti labels. These are not part of the public
   annotations; the 2019 notebooks have them as a hand-made list of document ids.
 - **Animacy**: approximate it automatically (pronouns, named entities) and compare with the
