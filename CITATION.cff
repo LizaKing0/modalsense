@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the corpus paper."
+title: "modalsense: reproducible modal verb sense classification on the Vaccination Corpus Modals"
+type: software
+authors:
+  - family-names: King
+    given-names: Liza
+version: 0.1.0
+date-released: 2026-12-04
+license: Apache-2.0
+repository-code: "https://github.com/LizaKing0/modalsense"
+keywords:
+  - modality
+  - word sense disambiguation
+  - corpus linguistics
+  - vaccination debate
+references:
+  - type: conference-paper
+    title: "Must Children be Vaccinated or not? Annotating Modal Verbs in the Vaccination Debate"
+    authors:
+      - family-names: King
+        given-names: Liza
+      - family-names: Morante
+        given-names: Roser
+    collection-title: "Proceedings of the 12th Language Resources and Evaluation Conference (LREC 2020)"
+    year: 2020
+    conference:
+      name: LREC 2020
+      city: Marseille
+      country: FR
