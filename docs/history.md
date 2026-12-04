@@ -5,9 +5,11 @@ vaccination debate and trained classifiers to predict them. The code was a set o
 notebooks. It produced the numbers for the thesis and the CLIN 2019 talk, and in July 2019 I
 refactored the preprocessing into functions for the LREC paper. 
 
-This page compares the final thesis notebooks with `modalsense`. The comparison was checked by
+It was a painful and humbling experience reading through my ancient notebooks, and out of kindness I won't expose the reader to them. So instead, you get this page, which compares the final thesis notebooks with `modalsense`. The comparison was checked by
 loading the 2018 feature table next to the new pipeline: all 450 VCM instances match, with
-identical gold senses. It was a painful and humbling experience reading through my ancient notebooks, and out of kindness I won't expose the reader to them.
+identical gold senses. 
+
+
 
 ## What the thesis pipeline did
 
@@ -21,10 +23,6 @@ identical gold senses. It was a painful and humbling experience reading through 
    and manually annotated subject animacy.
 4. **Models**: SVMs and gradient-boosted trees (XGBoost), trained and scored inside the
    notebooks.
-
-The notebooks are only part of the thesis work: the experimental design, analysis and
-discussion are in the thesis itself. This page is about the *software*, not about the research
-choices.
 
 ## What changed
 
@@ -74,19 +72,6 @@ So replacing CoreNLP with spaCy did not cost anything measurable, and the rebuil
 original features closely enough to build on. (The thesis numbers themselves are not comparable
 with these: different training data and a different evaluation setup.)
 
-## What I learned in between
-
-The 2018 code was not careless; it was exploratory. Notebooks are a good tool for finding out
-what the data looks like, and the 2019 refactor into functions was a step in the right direction.
-The problem was that the exploration *became* the pipeline. The order of cell execution was the
-only record of how a number was produced, and important choices lived in data layout or in a
-single cell instead of in code that could be read, tested and reviewed.
-
-Seven years of building production software, first at Shell and then in a regulated
-medical-device setting, taught me which habits pay off. They are the ones that make a result
-checkable by someone else: validation that fails loudly, tests for the cases that surprised you,
-one command from raw data to report, evaluation choices that are explicit in the code, and a
-written reason for every non-obvious decision.
 
 ## What I did *not* change
 
