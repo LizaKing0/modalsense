@@ -1,0 +1,33 @@
+site_name: modalsense
+site_url: https://lizaking0.github.io/modalsense
+repo_url: https://github.com/LizaKing0/modalsense
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Usage: usage.md
+  - Data: data.md
+  - Method: method.md
+  - Results: results.md
+  - 2018 vs 2026: history.md
+  - Design decisions:
+      - adr/README.md
+      - adr/0001-no-data-in-repo.md
+      - adr/0002-spacy-over-corenlp.md
+      - adr/0003-group-folds-by-document.md
+      - adr/0004-baselines-and-macro-f1.md
+      - adr/0005-scope.md
+  - API reference: api.md
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.snippets:
+      check_paths: true
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            show_source: false
