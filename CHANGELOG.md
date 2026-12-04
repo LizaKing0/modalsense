@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Test fixtures are checked out byte-exact on Windows, so their offsets stay valid (#1).
+
 ## [0.1.0] - 2026-12-04
 
 ### Added
