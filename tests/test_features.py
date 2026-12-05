@@ -42,6 +42,34 @@ def test_governor_and_subject(features: Callable[..., dict[str, str]]) -> None:
 
 
 @pytest.mark.parametrize(
+    ("text", "gov_lemma", "gov_tag"),
+    [
+        ("Vaccines can be dangerous.", "dangerous", "JJ"),
+        ("He might be a doctor.", "doctor", "NN"),
+        ("They should be there.", "be", "VB"),  # no complement: be stays
+        ("Children should be vaccinated.", "vaccinate", "VBN"),  # passive, not copular
+    ],
+)
+def test_copular_governor_is_the_predicate(
+    features: Callable[..., dict[str, str]], text: str, gov_lemma: str, gov_tag: str
+) -> None:
+    """spaCy heads copular clauses on "be"; the predicate is the informative governor (ADR 0002)."""
+    f = features(text, text.split()[1])
+
+    assert (f["gov_lemma"], f["gov_tag"]) == (gov_lemma, gov_tag)
+
+
+def test_copular_clause_keeps_subject_and_negation(
+    features: Callable[..., dict[str, str]],
+) -> None:
+    f = features("Vaccines can not be dangerous.", "can")
+
+    assert f["gov_lemma"] == "dangerous"
+    assert f["subj_lemma"] == "vaccine"
+    assert f["negation"] == "not"
+
+
+@pytest.mark.parametrize(
     ("text", "modal", "negation"),
     [
         ("Vaccines can't cause autism.", "can", "not"),

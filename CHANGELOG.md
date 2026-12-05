@@ -6,6 +6,11 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- In copular clauses ("can be *dangerous*") the governor features are now the predicate, not
+  *be*, as in the 2018 CoreNLP features ([ADR 0002](docs/adr/0002-spacy-over-corenlp.md)).
+
 ### Fixed
 
 - Test fixtures are checked out byte-exact on Windows, so their offsets stay valid (#1).
