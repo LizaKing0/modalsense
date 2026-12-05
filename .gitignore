@@ -15,3 +15,4 @@ data/
 # ...except the synthetic test fixtures, which contain invented sentences only.
 !tests/fixtures/xml/*.knowtator.xml
 errors.tsv
+.env
