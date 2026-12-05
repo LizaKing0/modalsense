@@ -6,6 +6,11 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/compare_2018.py`: feature agreement and scores against the 2018 thesis features,
+  so the numbers in `docs/history.md` can be regenerated.
+
 ### Changed
 
 - In copular clauses ("can be *dangerous*") the governor features are now the predicate, not

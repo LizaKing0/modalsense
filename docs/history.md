@@ -40,32 +40,38 @@ identical gold senses.
 
 ## Does the rebuild reproduce the thesis features?
 
-Two checks, on the 450 VCM modals:
+Two checks, on the 450 VCM modals. Both come from
+[`scripts/compare_2018.py`](https://github.com/LizaKing0/modalsense/blob/main/scripts/compare_2018.py),
+which takes the 2018 feature table as input. That table contains corpus text, so it is not in
+the repository.
 
-**Feature agreement** between the 2018 CoreNLP features and the new spaCy features:
+**Feature agreement** between the 2018 CoreNLP features and the spaCy features, matched on
+document and character offset:
 
 | Feature | Agreement |
 |---|---|
-| right / left context word | 100% / 99% |
-| negation | 96% |
-| governor lemma | 83% |
+| verb | 95% |
+| governor lemma | 93% (84% before the copular rule) |
 | subject lemma | 71% |
+| negation | 96% |
+| context word left / right | 99% / 100% |
 
-The governor disagreements are systematic. In copular clauses ("vaccines *can* be
+The governor disagreements were systematic. In copular clauses ("vaccines *can* be
 **dangerous**") CoreNLP's Universal Dependencies make the adjective the head of the clause,
-while spaCy makes *be* the head. So the 2018 features carried the predicate (*low*,
-*susceptible*, *immune*), and the new ones mostly see *be*. See
-[ADR 0002](adr/0002-spacy-over-corenlp.md).
+while spaCy makes *be* the head. A rule now takes the predicate as governor, as in 2018
+([ADR 0002](adr/0002-spacy-over-corenlp.md)). It changed 55 governors.
 
-**Same evaluation, different features.** Logistic regression on identical document-grouped
-folds (seed 0):
+Some disagreements are bugs in the 2018 features. *can't* was split into *ca* + *n't*, so the
+verb was `ca` for 21 modals and the thesis models treated it as a different verb from `can`,
+and the negation in those contractions was mostly missed. Both cases are now covered by tests.
+
+**Same evaluation, different features.** Logistic regression (verb + syntax) on identical
+document-grouped folds (seed 0):
 
 | Features | Macro-F1 | Accuracy |
 |---|---|---|
-| 2018 CoreNLP: verb + syntax | 0.728 ± 0.017 | 0.749 |
-| 2018 CoreNLP: verb + syntax + manual animacy | 0.735 ± 0.017 | 0.753 |
-| 2018 CoreNLP: all, including context and animacy | 0.732 ± 0.043 | 0.752 |
-| 2026 spaCy: verb + syntax | 0.758 ± 0.062 | 0.774 |
+| 2018 CoreNLP | 0.732 ± 0.018 | 0.753 |
+| 2026 spaCy | 0.755 ± 0.065 | 0.771 |
 
 The two feature sets perform about the same; the difference is within fold-to-fold variation.
 So replacing CoreNLP with spaCy did not cost anything measurable, and the rebuild reproduces the
