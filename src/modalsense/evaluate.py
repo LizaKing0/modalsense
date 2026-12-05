@@ -18,6 +18,7 @@ import statistics
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import TypedDict
 
 import numpy as np
 from sklearn.metrics import (
@@ -37,6 +38,22 @@ LABELS: tuple[str, ...] = tuple(sense.value for sense in Sense)
 Fold = tuple[list[int], list[int]]
 
 
+class ClassScores(TypedDict):
+    """Scores for one sense on the pooled out-of-fold predictions."""
+
+    precision: float
+    recall: float
+    f1: float
+    support: int
+
+
+class VerbScores(TypedDict):
+    """Accuracy for one modal verb on the pooled out-of-fold predictions."""
+
+    n: int
+    accuracy: float
+
+
 @dataclass(frozen=True)
 class ModelResult:
     """Cross-validated scores for one model.
@@ -49,8 +66,8 @@ class ModelResult:
     feature_groups: tuple[str, ...]
     fold_macro_f1: tuple[float, ...]
     fold_accuracy: tuple[float, ...]
-    per_class: dict[str, dict[str, float]]
-    per_verb: dict[str, dict[str, float]]
+    per_class: dict[str, ClassScores]
+    per_verb: dict[str, VerbScores]
     confusion: tuple[tuple[int, ...], ...]
     predictions: tuple[str, ...]
 
@@ -132,23 +149,23 @@ def evaluate(
     return [evaluate_model(spec, instances, folds) for spec in models]
 
 
-def _per_class(gold: Sequence[str], predicted: Sequence[str]) -> dict[str, dict[str, float]]:
+def _per_class(gold: Sequence[str], predicted: Sequence[str]) -> dict[str, ClassScores]:
     precision, recall, f1, support = precision_recall_fscore_support(
         gold, predicted, labels=list(LABELS), zero_division=0
     )
     return {
-        label: {"precision": float(p), "recall": float(r), "f1": float(f), "support": int(s)}
+        label: ClassScores(precision=float(p), recall=float(r), f1=float(f), support=int(s))
         for label, p, r, f, s in zip(LABELS, precision, recall, f1, support, strict=True)
     }
 
 
 def _per_verb(
     verbs: Sequence[str], gold: Sequence[str], predicted: Sequence[str]
-) -> dict[str, dict[str, float]]:
+) -> dict[str, VerbScores]:
     correct: dict[str, list[bool]] = defaultdict(list)
     for verb, g, p in zip(verbs, gold, predicted, strict=True):
         correct[verb].append(g == p)
     return {
-        verb: {"n": len(hits), "accuracy": sum(hits) / len(hits)}
+        verb: VerbScores(n=len(hits), accuracy=sum(hits) / len(hits))
         for verb, hits in sorted(correct.items())
     }

@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from modalsense.corpus import load_corpus
+from modalsense.corpus import Document, load_corpus
 
 pytestmark = pytest.mark.corpus
 
@@ -22,18 +22,18 @@ TEXT_DIR = os.environ.get("MODALSENSE_TEXT_DIR")
 
 
 @pytest.fixture(scope="module")
-def documents() -> list:  # type: ignore[type-arg]
+def documents() -> list[Document]:
     if not (XML_DIR and TEXT_DIR):
         pytest.skip("set MODALSENSE_XML_DIR and MODALSENSE_TEXT_DIR to run")
     return load_corpus(Path(XML_DIR), Path(TEXT_DIR))
 
 
-def test_corpus_size(documents: list) -> None:  # type: ignore[type-arg]
+def test_corpus_size(documents: list[Document]) -> None:
     assert len(documents) == 50
     assert sum(len(d.annotations) for d in documents) == 450
 
 
-def test_sense_distribution(documents: list) -> None:  # type: ignore[type-arg]
+def test_sense_distribution(documents: list[Document]) -> None:
     senses = Counter(a.sense.value for d in documents for a in d.annotations)
 
     assert senses == {"Epistemic": 155, "Epistemic-dynamic": 106, "Deontic": 101, "Dynamic": 88}
