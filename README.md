@@ -4,8 +4,8 @@
 [![Docs](https://github.com/LizaKing0/modalsense/actions/workflows/docs.yml/badge.svg)](https://lizaking0.github.io/modalsense)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Reproducible classification of **modal verb senses** (*can*, *could*, *may*, *might*, *must*,
-*shall*, *should*) in the online vaccination debate.
+A rebuild of the modal verb sense classification experiments from my 2018 master's thesis:
+from Jupyter notebooks to tested, documented research software.
 
 > *Must* children be vaccinated? Here *must* is **deontic** (an obligation). In "the virus *must*
 > have spread", it is **epistemic** (a conclusion).
@@ -16,13 +16,28 @@ that every annotation lines up with its source text, extracts syntactic and lexi
 spaCy, and compares classifiers with cross-validation that never puts the same document in both
 training and test data.
 
-It is a rebuild of the notebooks from my 2018 master's thesis as maintainable research software.
-[docs/history.md](docs/history.md) compares the two.
+## What the rebuild found
 
-## Output
+[docs/history.md](docs/history.md) compares the new pipeline with the thesis notebooks, using
+[a script](scripts/compare_2018.py) that matches all 450 modals with the 2018 feature table.
 
-`modalsense run` writes `metrics.json` and a Markdown report for two baselines and three
-feature sets. The latest run is committed in [results/](results/report.md).
+- **Switching parser changes the features without changing the scores.** spaCy and Stanford
+  CoreNLP disagree on the head of copular clauses ("vaccines *can* be **dangerous**"). A rule now
+  restores the 2018 meaning of the governor feature (agreement 84% → 93%); macro-F1 did not
+  change measurably ([ADR 0002](docs/adr/0002-spacy-over-corenlp.md)).
+- **The 2018 features had bugs** that no check caught at the time: *can't* became the verb `ca`
+  in 21 cases, and its negation was mostly lost. Both are now covered by tests.
+- **The hardest distinction is Dynamic vs Epistemic-dynamic**, and syntax does not resolve it
+  ([results](results/report.md)).
+
+## What you can run
+
+- **Without the corpus:** the whole test suite, on synthetic fixtures in the real annotation
+  format. This is what CI runs.
+- **With the corpus:** the full pipeline (`modalsense run`), which writes `metrics.json` and a
+  Markdown report for two baselines and three feature sets. The source texts are not publicly
+  available ([docs/data.md](docs/data.md)), so the latest run is committed in
+  [results/](results/report.md).
 
 ## Quick start
 
