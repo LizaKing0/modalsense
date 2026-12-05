@@ -12,9 +12,9 @@ the one a model has to beat.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Self
+from typing import Protocol, Self
 
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.dummy import DummyClassifier
@@ -23,6 +23,22 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
 Features = Mapping[str, str]
+
+
+class Classifier(Protocol):
+    """What :mod:`modalsense.evaluate` needs from a model: scikit-learn's ``fit``/``predict``.
+
+    scikit-learn has no type annotations, so this states the contract explicitly instead of
+    typing models as ``Any``.
+    """
+
+    def fit(self, X: Sequence[Features], y: Sequence[str]) -> object:
+        """Train on feature dictionaries and sense labels."""
+        ...
+
+    def predict(self, X: Sequence[Features]) -> Iterable[object]:
+        """Predict one sense label per feature dictionary."""
+        ...
 
 
 class MajorityPerVerbClassifier(ClassifierMixin, BaseEstimator):  # type: ignore[misc]
@@ -57,7 +73,7 @@ class ModelSpec:
 
     name: str
     feature_groups: tuple[str, ...]
-    build: Callable[[], Any]
+    build: Callable[[], Classifier]
 
 
 def _logistic_regression(seed: int) -> Pipeline:

@@ -3,7 +3,7 @@ from collections.abc import Sequence
 import pytest
 
 from modalsense.ehost import Sense
-from modalsense.evaluate import LABELS, document_folds, evaluate, evaluate_model
+from modalsense.evaluate import LABELS, ModelResult, document_folds, evaluate, evaluate_model
 from modalsense.features import Instance
 from modalsense.models import MajorityPerVerbClassifier, ModelSpec, default_models
 
@@ -71,15 +71,15 @@ def test_majority_per_verb_breaks_ties_by_label_not_by_order() -> None:
     assert a.predict([{"verb": "may"}]) == b.predict([{"verb": "may"}]) == ["Deontic"]
 
 
-def _by_name(results: Sequence[object]) -> dict[str, object]:
-    return {r.name: r for r in results}  # type: ignore[attr-defined]
+def _by_name(results: Sequence[ModelResult]) -> dict[str, ModelResult]:
+    return {r.name: r for r in results}
 
 
 def test_scores_on_a_perfectly_predictable_corpus() -> None:
     results = _by_name(evaluate(_instances(), default_models(), n_splits=5, seed=0))
 
-    assert results["majority-per-verb"].macro_f1 == pytest.approx(1.0)  # type: ignore[attr-defined]
-    assert results["majority"].macro_f1 < 0.5  # type: ignore[attr-defined]
+    assert results["majority-per-verb"].macro_f1 == pytest.approx(1.0)
+    assert results["majority"].macro_f1 < 0.5
 
 
 def test_result_shapes() -> None:

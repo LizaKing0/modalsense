@@ -19,6 +19,7 @@ from pathlib import Path
 from modalsense import __version__
 from modalsense.corpus import CorpusError, Document, load_corpus
 from modalsense.ehost import Sense
+from modalsense.evaluate import evaluate
 from modalsense.features import AlignmentError, extract_instances, load_parser
 from modalsense.models import default_models
 from modalsense.report import RunInfo, render_report, write_errors, write_metrics
@@ -80,8 +81,6 @@ def _validate(args: argparse.Namespace) -> int:
 
 
 def _run(args: argparse.Namespace) -> int:
-    from modalsense.evaluate import evaluate
-
     documents = load_corpus(args.xml_dir, args.text_dir)
     instances = extract_instances(documents, load_parser(args.spacy_model))
     results = evaluate(instances, default_models(args.seed), n_splits=args.folds, seed=args.seed)
