@@ -3,12 +3,12 @@
 In 2018, for my Research Master's thesis at the VU, I annotated modal verb senses in the
 vaccination debate and trained classifiers to predict them. The code was a set of Jupyter
 notebooks. It produced the numbers for the thesis and the CLIN 2019 talk, and in July 2019 I
-refactored the preprocessing into functions for the LREC paper. 
+refactored the preprocessing into functions for the LREC paper.
 
-It was a painful and humbling experience reading through my ancient notebooks, and out of kindness I won't expose the reader to them. So instead, you get this page, which compares the final thesis notebooks with `modalsense`. The comparison was checked by
-loading the 2018 feature table next to the new pipeline: all 450 VCM instances match, with
-identical gold senses. 
-
+The notebooks are not published: they hard-code paths to the corpus on my old laptop and
+show corpus text in their outputs. This page compares them with `modalsense` instead. The 2018
+feature table they produced was loaded next to the new pipeline: all 450 VCM modals match, with
+identical gold senses.
 
 
 ## What the thesis pipeline did
@@ -28,14 +28,14 @@ identical gold senses.
 
 | | Thesis notebooks (2018–2019) | `modalsense` (2026) |
 |---|---|---|
-| **Paths** | Hard-coded paths EVERYWHERE :smiling_face_with_tear: | CLI options or environment variables |
+| **Paths** | hard-coded paths to my laptop throughout | CLI options or environment variables |
 | **Parsing** | CoreNLP by hand, outside the code | spaCy called from Python; versions pinned and recorded ([ADR 0002](adr/0002-spacy-over-corenlp.md)) |
 | **Joining** | pandas merges; edge cases fixed by hand by row number | `char_span` on the parse; the `<ROOT>` case handled by a rule and a test |
 | **Data checks** | none: a misaligned span would silently produce wrong features | every span checked against the text; all problems reported at once |
 | **Training data** | VCM + MASC in one table | VCM only, for now ([ADR 0005](adr/0005-scope.md)) |
 | **Evaluation** | cells in each notebook | one module, the same folds for every model, explicit in code ([ADR 0003](adr/0003-group-folds-by-document.md)) |
 | **Environment** | whatever was installed on my laptop | `pyproject.toml` + `uv.lock`; CI on Linux and Windows, Python 3.11 to 3.13 |
-| **Tests** | none | 44 unit tests on synthetic fixtures + opt-in tests against the real corpus |
+| **Tests** | none | unit tests on synthetic fixtures, run in CI; opt-in tests against the real corpus |
 | **Results** | notebook outputs | `metrics.json` + `report.md` from one command, committed |
 
 ## Does the rebuild reproduce the thesis features?
