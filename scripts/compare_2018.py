@@ -69,10 +69,13 @@ def features_2018(row: Mapping[str, str]) -> dict[str, str]:
     """Map one row of the 2018 table to modalsense feature names and placeholders.
 
     Values are lower-cased: 2018 kept the case of context words, modalsense does not.
+
+    The verb comes from ``lemma``, not ``originalText``: CoreNLP splits *can't* into ``ca`` +
+    ``n't``, and only the lemma maps ``ca`` back to ``can``.
     """
     grand = row["grandGovernorGloss"]
     return {
-        "verb": row["originalText"].lower(),
+        "verb": row["lemma"].lower(),
         "gov_lemma": _or(row["gov_lemma"], ROOT),
         "gov_tag": row["gov_pos"] or ROOT,
         # CoreNLP writes "ROOT" when the governor is the root, and nothing when there is no

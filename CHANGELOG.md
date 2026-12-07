@@ -13,11 +13,15 @@ All notable changes are listed here. The format follows
 
 ### Changed
 
-- In copular clauses ("can be *dangerous*") the governor features are now the predicate, not
-  *be*, as in the 2018 CoreNLP features ([ADR 0002](docs/adr/0002-spacy-over-corenlp.md)).
+- In copular clauses ("can be *dangerous*") the governor features follow Universal
+  Dependencies, as the 2018 CoreNLP features did: the complement, not *be*
+  ([ADR 0002](docs/adr/0002-spacy-over-corenlp.md)).
 
 ### Fixed
 
+- `scripts/compare_2018.py` reads the 2018 verb from `lemma` instead of `originalText`, which
+  holds CoreNLP's split form `ca` for *can't*. The earlier claim that the 2018 models saw `ca`
+  as a separate verb was wrong and is corrected in `docs/history.md` and the README.
 - Test fixtures are checked out byte-exact on Windows, so their offsets stay valid (#1).
 
 ## [0.1.0] - 2026-12-04

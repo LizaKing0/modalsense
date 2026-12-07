@@ -103,14 +103,14 @@ def _governor(modal: Token) -> Token | None:
 COPULA_COMPLEMENT_DEPS = frozenset({"acomp", "attr"})
 
 
-def _predicate(head: Token) -> Token:
-    """The word that carries the meaning of the clause, for the governor features.
+def _ud_head(head: Token) -> Token:
+    """The head Universal Dependencies would choose, for the governor features.
 
-    In copular clauses ("vaccines *can* be **dangerous**") spaCy makes *be* the head, so the
-    governor would almost always be *be*. Universal Dependencies, which the 2018 CoreNLP features
-    used, makes the adjective or noun the head instead (ADR 0002). Here the complement replaces
-    *be*. Only the governor moves: the subject, negation and auxiliaries stay attached to *be* in
-    spaCy, and are still read from there.
+    In copular clauses ("vaccines *can* be **dangerous**") spaCy makes *be* the head, while UD,
+    which the 2018 CoreNLP features used, makes the complement (*dangerous*) the head. To keep
+    the governor features comparable with 2018 (ADR 0002), the complement replaces *be*. Only
+    the governor moves: the subject, negation and auxiliaries stay attached to *be* in spaCy,
+    and are still read from there.
     """
     if head.lemma_ != "be":
         return head
@@ -147,12 +147,12 @@ def modal_features(modal: Token, verb: str) -> dict[str, str]:
     subject = next((t for t in dependents if t.dep_ in SUBJECT_DEPS), None)
     negation = next((t for t in dependents if t.dep_ == "neg"), None)
     grand_governor = None if governor is None or governor.dep_ == "ROOT" else governor.head
-    predicate = _predicate(governor) if governor is not None else None
+    ud_head = _ud_head(governor) if governor is not None else None
 
     return {
         "verb": verb,
-        "gov_lemma": predicate.lemma_.lower() if predicate is not None else ROOT,
-        "gov_tag": predicate.tag_ if predicate is not None else ROOT,
+        "gov_lemma": ud_head.lemma_.lower() if ud_head is not None else ROOT,
+        "gov_tag": ud_head.tag_ if ud_head is not None else ROOT,
         "grand_gov_lemma": grand_governor.lemma_.lower() if grand_governor is not None else ROOT,
         "subj_lemma": subject.lemma_.lower() if subject is not None else NONE,
         "subj_tag": subject.tag_ if subject is not None else NONE,

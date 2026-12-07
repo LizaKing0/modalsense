@@ -50,10 +50,10 @@ def test_governor_and_subject(features: Callable[..., dict[str, str]]) -> None:
         ("Children should be vaccinated.", "vaccinate", "VBN"),  # passive, not copular
     ],
 )
-def test_copular_governor_is_the_predicate(
+def test_copular_governor_follows_ud(
     features: Callable[..., dict[str, str]], text: str, gov_lemma: str, gov_tag: str
 ) -> None:
-    """spaCy heads copular clauses on "be"; the predicate is the informative governor (ADR 0002)."""
+    """spaCy heads copular clauses on "be"; UD, as in 2018, heads them on the complement."""
     f = features(text, text.split()[1])
 
     assert (f["gov_lemma"], f["gov_tag"]) == (gov_lemma, gov_tag)

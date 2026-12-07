@@ -45,32 +45,54 @@ Two checks, on the 450 VCM modals. Both come from
 which takes the 2018 feature table as input. That table contains corpus text, so it is not in
 the repository.
 
+**The 2018 table.** It is the notebooks' working table, so most of its columns are not features.
+The script maps them as follows (`features_2018`):
+
+| Role | 2018 columns | modalsense |
+|---|---|---|
+| Join keys and provenance | `textSource`, `char_begin_x`, `char_end`, `sentence_index`, `index`, `governor` | `doc_id`, `start` |
+| Modal | `lemma` (`originalText` keeps CoreNLP's split form, e.g. `ca`) | `verb` |
+| Governor | `gov_lemma`, `gov_pos`, `grandGovernorGloss` (a word form, not a lemma) | `gov_lemma`, `gov_tag`, `grand_gov_lemma` |
+| Subject | `subj_lemma`, `subj_pos` | `subj_lemma`, `subj_tag` |
+| Negation | `lemma_neg` | `negation` |
+| Context | `context_left`, `context_two_left`, `context_right`, `context_two_right` | `left_1`, `left_2`, `right_1`, `right_2` |
+| Raw token forms the features were derived from | `originalText`, `pos`, `dep`, `governorGloss`, `subj_token` | not compared |
+| Out of scope ([ADR 0005](adr/0005-scope.md)) | `animation` (manual animacy), `stance` | none |
+| Label | `sense` | `sense` (checked: identical for all 450) |
+
+Some columns record the notebooks' history. `char_begin_x` has the suffix pandas adds when it
+merges two tables with the same column, and `governor` is a token index stored as a float
+(`44.0`), as pandas does for a column with missing values.
+
 **Feature agreement** between the 2018 CoreNLP features and the spaCy features, matched on
 document and character offset:
 
 | Feature | Agreement |
 |---|---|
-| verb | 95% |
+| verb | 100% |
 | governor lemma | 93% (84% before the copular rule) |
 | subject lemma | 71% |
 | negation | 96% |
 | context word left / right | 99% / 100% |
 
 The governor disagreements were systematic. In copular clauses ("vaccines *can* be
-**dangerous**") CoreNLP's Universal Dependencies make the adjective the head of the clause,
-while spaCy makes *be* the head. A rule now takes the predicate as governor, as in 2018
-([ADR 0002](adr/0002-spacy-over-corenlp.md)). It changed 55 governors.
+**dangerous**") Universal Dependencies, which CoreNLP used in 2018, make the complement
+(*dangerous*) the head of the clause, while spaCy makes *be* the head. To keep the governor
+feature comparable with 2018, a rule now follows the UD analysis: when the governor is *be*, its
+complement is used instead ([ADR 0002](adr/0002-spacy-over-corenlp.md)). It changed 55
+governors.
 
-Some disagreements are bugs in the 2018 features. *can't* was split into *ca* + *n't*, so the
-verb was `ca` for 21 modals and the thesis models treated it as a different verb from `can`,
-and the negation in those contractions was mostly missed. Both cases are now covered by tests.
+Some disagreements are gaps in the 2018 features. In 20 modals the 2018 negation is empty
+although a negator follows the modal. 14 of them are *can’t* with a curly apostrophe: every
+*can't* with a straight apostrophe got `not`, and none with a curly one did. modalsense tests
+both spellings.
 
 **Same evaluation, different features.** Logistic regression (verb + syntax) on identical
 document-grouped folds (seed 0):
 
 | Features | Macro-F1 | Accuracy |
 |---|---|---|
-| 2018 CoreNLP | 0.732 ± 0.018 | 0.753 |
+| 2018 CoreNLP | 0.730 ± 0.017 | 0.751 |
 | 2026 spaCy | 0.755 ± 0.065 | 0.771 |
 
 The two feature sets perform about the same; the difference is within fold-to-fold variation.
