@@ -25,8 +25,8 @@ training and test data.
   CoreNLP disagree on the head of copular clauses ("vaccines *can* be **dangerous**"). A rule now
   restores the 2018 meaning of the governor feature (agreement 84% → 93%); macro-F1 did not
   change measurably ([ADR 0002](docs/adr/0002-spacy-over-corenlp.md)).
-- **The 2018 features had bugs** that no check caught at the time: *can't* became the verb `ca`
-  in 21 cases, and its negation was mostly lost. Both are now covered by tests.
+- **The 2018 features missed negation** in 20 modals that no check caught at the time, 14 of
+  them *can’t* with a curly apostrophe. modalsense tests both apostrophes.
 - **The hardest distinction is Dynamic vs Epistemic-dynamic**, and syntax does not resolve it
   ([results](results/report.md)).
 

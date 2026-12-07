@@ -21,12 +21,13 @@ Use spaCy with `en_core_web_sm` 3.8.0, pinned through `uv.lock` and recorded in 
 - spaCy tokenises contractions differently from the annotators (`can't` → `ca` + `n't`).
   `features.modal_token` handles this, and the tests cover every spelling found in the corpus.
 - **Copular clauses are analysed differently.** In "vaccines *can* be **dangerous**", CoreNLP
-  (Universal Dependencies) makes the adjective the head, while spaCy makes *be* the head. The
-  governor feature therefore agreed with 2018 on only 84% of modals, and lost informative
-  predicates (*low*, *susceptible*, *immune*).
-- **Follow-up: copular predicate as governor.** `features._predicate` now replaces *be* with its
-  `acomp`/`attr` complement for the governor features only; subject and negation are still read
-  from *be*, where spaCy attaches them. This changed 55 of 450 governors and raised agreement with
+  (Universal Dependencies) makes the complement (*dangerous*) the head, while spaCy makes *be*
+  the head. The governor feature therefore agreed with 2018 on only 84% of modals: where 2018 had
+  *low*, *susceptible* or *immune*, the spaCy feature had *be*.
+- **Follow-up: follow UD in copular clauses.** To keep the governor feature comparable with
+  2018, `features._ud_head` replaces *be* with its `acomp`/`attr` complement, the head UD would
+  choose. This applies to the governor features only; subject and negation are still read from
+  *be*, where spaCy attaches them. This changed 55 of 450 governors and raised agreement with
   2018 from 84% to 93% (`scripts/compare_2018.py`). Scores did not change measurably
   (verb+syntax macro-F1 0.758 → 0.755, fold sd 0.065; one prediction net). The main error, Dynamic
   vs Epistemic-dynamic, is unaffected, so the governor is not what separates those senses. The
